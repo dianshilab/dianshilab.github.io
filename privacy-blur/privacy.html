@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>点遮 Dianshi Privacy Blur 隐私政策</title>
+<style>:root{--bg:#f6f8f7;--fg:#17201c;--muted:#5b6862;--accent:#0f6b55;--card:#fff;--line:#dfe6e2}
+@media (prefers-color-scheme:dark){:root{--bg:#121715;--fg:#e6ece9;--muted:#9aa8a2;--accent:#4cc3a0;--card:#1a211e;--line:#2a332f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 16px 64px}h1{font-size:28px;line-height:1.3}h2{margin-top:40px;font-size:22px;border-bottom:1px solid var(--line);padding-bottom:6px}
+h3{font-size:17px;margin-top:28px}a{color:var(--accent)}hr{border:0;border-top:1px solid var(--line);margin:32px 0}code{font-size:.9em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}footer{color:var(--muted);font-size:14px;margin-top:48px}</style></head><body><main>
+<h1>隐私政策 / Privacy Policy</h1>
+<p>适用于浏览器扩展“点遮 Dianshi Privacy Blur”v0.1.0，发布者：点石工作室（Dianshi Lab）。 / Applies to the browser extension "Dianshi Privacy Blur" (点遮) v0.1.0, published by Dianshi Lab.</p>
+<hr>
+<h2>中文</h2>
+<h3>一句话</h3>
+<p>扩展完全在本机运行：<strong>不发起任何网络请求</strong>、不需要账号、没有统计分析，开发者无法看到你的任何内容。</p>
+<h3>会保存什么（仅在本机 chrome.storage.local）</h3>
+<ul>
+<li><strong>偏好设置</strong>：模糊样式、强度、启用的识别类型、你输入的自定义关键词/正则。</li>
+<li><strong>“在此网站记住设置”规则（仅当你主动点击后才保存）</strong>：该网站的域名、你点选模糊的元素的 CSS 选择器、你框选的矩形坐标、该站启用的识别类型。<strong>不会保存网页文字内容</strong>，也不会保存被识别到的邮箱、手机号、银行卡等任何数据。</li>
+<li>自动识别在你的浏览器里读取网页文字，仅用于在页面上加上模糊样式；识别结果不会保存、不会发送、不会写入日志。</li>
+</ul>
+<h3>不会做什么</h3>
+<ul>
+<li>不联网（代码中没有 fetch / XHR / WebSocket / eval，也不加载远程代码）。</li>
+<li>不收集浏览历史，不读取 Cookie，不读取你在输入框里键入的内容（“模糊输入框”只是给输入框加上视觉模糊，不读取其值）。</li>
+<li>不使用任何第三方服务。</li>
+</ul>
+<h3>权限及原因</h3>
+<p>默认安装只有三个权限，<strong>没有任何网站访问权限</strong>：</p>
+<ul>
+<li><strong>activeTab</strong>：当你点击工具栏图标、使用弹窗或按下键盘快捷键时，临时获得“当前这一个标签页”的访问权，用于注入模糊脚本。标签页跳转或关闭后失效。</li>
+<li><strong>scripting</strong>：把脚本注入到上述标签页（<code>executeScript</code>），以及为你选择“记住”的网站注册脚本（<code>registerContentScripts</code>）。</li>
+<li><strong>storage</strong>：保存上文列出的偏好设置和网站规则。</li>
+</ul>
+<p>可选权限（<strong>默认不授予</strong>）：</p>
+<ul>
+<li><strong>optional_host_permissions：<code>&lt;all_urls&gt;</code></strong>：仅用于“在此网站记住设置”。你点击该按钮时，浏览器会弹出请求，<strong>只针对你当前所在的那一个网站</strong>（如 <code>*://example.com/*</code>）。授权后扩展才会在该网站每次打开时自动应用你的模糊。你可以随时点击“忘记此网站”，或在浏览器的扩展管理页撤销该权限。你从不点击这个按钮，扩展就永远不会在后台访问任何网站。</li>
+</ul>
+<h3>如何删除数据</h3>
+<ul>
+<li>点击“忘记此网站”：删除该网站的规则和授权。</li>
+<li>卸载扩展或清除扩展数据：删除全部本机数据。</li>
+</ul>
+<h3>联系</h3>
+<p>隐私问题或反馈：dianshilab@outlook.com（点石工作室 Dianshi Lab）。本政策随版本更新，修改会在本文件中说明。</p>
+<hr>
+<h2>English</h2>
+<h3>Summary</h3>
+<p>The extension runs entirely on your device: <strong>it makes no network requests</strong>, needs no account, has no analytics, and the developer cannot see any of your content.</p>
+<h3>What is stored (only in local <code>chrome.storage.local</code>)</h3>
+<ul>
+<li><strong>Preferences</strong>: blur style, strength, enabled detection patterns, and the custom keywords / regular expressions you type.</li>
+<li><strong>"Remember on this site" rules (saved only after you click it)</strong>: the site's hostname, CSS selectors of elements you blurred, coordinates of rectangles you drew, and which patterns are enabled for that site. <strong>Page text is never stored</strong>, and neither are any detected emails, phone numbers, card numbers or other matches.</li>
+<li>Auto-detect reads page text inside your browser only to apply blur styling. Matches are not saved, sent or logged.</li>
+</ul>
+<h3>What it does not do</h3>
+<ul>
+<li>No network access (no fetch / XHR / WebSocket / eval in the code, no remote code).</li>
+<li>No browsing history, no cookies, and it never reads what you type ("Blur inputs" only applies a visual blur and does not read values).</li>
+<li>No third-party services.</li>
+</ul>
+<h3>Permissions and why</h3>
+<p>A default install has just three permissions and <strong>no host access</strong>:</p>
+<ul>
+<li><strong>activeTab</strong>: when you click the toolbar icon, use the popup or press a keyboard shortcut, the browser temporarily grants access to that one tab so the blur script can be injected. It expires on navigation or when the tab closes.</li>
+<li><strong>scripting</strong>: injects the script into that tab (<code>executeScript</code>) and registers it for sites you chose to remember (<code>registerContentScripts</code>).</li>
+<li><strong>storage</strong>: stores the preferences and site rules described above.</li>
+</ul>
+<p>Optional permission (<strong>not granted by default</strong>):</p>
+<ul>
+<li><strong>optional_host_permissions: <code>&lt;all_urls&gt;</code></strong>: used only by "Remember on this site". When you press that button the browser asks for permission for <strong>that single site</strong> (for example <code>*://example.com/*</code>). Only after you grant it does the extension auto-apply your blurs when that site loads. You can press "Forget this site" or revoke the permission in the browser's extension settings at any time. If you never press the button, the extension never touches any site in the background.</li>
+</ul>
+<h3>Deleting data</h3>
+<ul>
+<li>"Forget this site" deletes that site's rule and permission.</li>
+<li>Uninstalling the extension or clearing its data deletes everything stored locally.</li>
+</ul>
+<h3>Contact</h3>
+<p>Privacy questions or feedback: dianshilab@outlook.com (Dianshi Lab). This policy is updated with the extension; changes are described in this file.</p>
+<footer>© 点石工作室 Dianshi Lab · dianshilab@outlook.com · <a href="../">首页 Home</a></footer></main></body></html>
